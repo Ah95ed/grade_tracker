@@ -674,9 +674,12 @@ class _ExamBuilderViewState extends State<ExamBuilderView> {
             flex: 3,
             child: Row(
               children: [
-                Text(
-                  '${h.studentNameLabel} ',
-                  style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.black),
+                Flexible(
+                  child: Text(
+                    '${h.studentNameLabel} ',
+                    style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.black),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 Expanded(
                   child: Container(
@@ -692,9 +695,12 @@ class _ExamBuilderViewState extends State<ExamBuilderView> {
             flex: 2,
             child: Row(
               children: [
-                Text(
-                  '${h.studentNumberLabel} ',
-                  style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.black),
+                Flexible(
+                  child: Text(
+                    '${h.studentNumberLabel} ',
+                    style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.black),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 Expanded(
                   child: Container(

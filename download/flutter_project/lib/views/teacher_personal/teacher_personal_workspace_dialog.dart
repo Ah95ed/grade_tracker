@@ -8,7 +8,12 @@ import '../exam_builder/exam_builder_view.dart';
 /// Comprehensive modal dialog for Teacher Personal Workspace (Section 2)
 /// Encapsulates: Weekly Class Schedule, Notes & Lesson Prep, and Alerts/Reminders
 class TeacherPersonalWorkspaceDialog extends StatefulWidget {
-  const TeacherPersonalWorkspaceDialog({super.key});
+  final int initialTab;
+
+  const TeacherPersonalWorkspaceDialog({
+    super.key,
+    this.initialTab = 0,
+  });
 
   @override
   State<TeacherPersonalWorkspaceDialog> createState() =>
@@ -23,7 +28,11 @@ class _TeacherPersonalWorkspaceDialogState
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
+    _tabController = TabController(
+      length: 4,
+      vsync: this,
+      initialIndex: widget.initialTab.clamp(0, 3),
+    );
   }
 
   @override
@@ -478,10 +487,14 @@ class _TeacherPersonalWorkspaceDialogState
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'تنبيهات ومواعيد الحصص المجدولة (${alerts.length})',
-                style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold, color: const Color(0xFF1E293B)),
+              Expanded(
+                child: Text(
+                  'تنبيهات ومواعيد الحصص المجدولة (${alerts.length})',
+                  style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold, color: const Color(0xFF1E293B)),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
+              const SizedBox(width: 8),
               ElevatedButton.icon(
                 onPressed: () => _addAlertDialog(ctrl),
                 style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF4338CA)),

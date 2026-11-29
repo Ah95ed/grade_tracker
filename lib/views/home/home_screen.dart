@@ -11,6 +11,7 @@ import '../common/graph_paper_background.dart';
 import 'widgets/home_header.dart';
 import 'widgets/home_tab_bar.dart';
 import 'widgets/home_drawer_menu.dart';
+import 'widgets/teacher_quick_actions_fab.dart';
 import '../monthly_sheet/monthly_sheet_view.dart';
 import '../term_calculation/term_calculation_view.dart';
 import '../report_cards/report_cards_view.dart';
@@ -93,6 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return GraphPaperBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
+        floatingActionButton: const TeacherQuickActionsFab(),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(

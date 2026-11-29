@@ -154,8 +154,9 @@ void main() {
     expect(find.text('إضافة فصل جديد'), findsOneWidget);
     expect(find.text('كروت النتائج'), findsOneWidget);
 
-    // Verify Term Card Header
-    expect(find.text('صفحة احتساب الدرجات'), findsOneWidget);
+    // Verify removed badges are NOT displayed
+    expect(find.text('صفحة احتساب الدرجات'), findsNothing);
+    expect(find.text('احتساب: معدل درجات'), findsNothing);
     expect(find.text('الفصل الأول'), findsOneWidget);
     expect(find.text('الأول الابتدائي'), findsOneWidget);
     expect(find.text('عربي'), findsOneWidget);
@@ -172,5 +173,65 @@ void main() {
     // Verify compact Action buttons (تعديل / حذف)
     expect(find.text('تعديل'), findsOneWidget);
     expect(find.text('حذف'), findsOneWidget);
+  });
+
+  testWidgets('Multiple terms render horizontal scroll of big cards without small tabs',
+      (WidgetTester tester) async {
+    final termController = TermController(storage);
+    final sheetController = MonthlySheetController(storage);
+
+    // Add 3 terms
+    for (int i = 1; i <= 3; i++) {
+      termController.terms.add(
+        TermModel(
+          id: 't_$i',
+          name: 'الفصل $i',
+          gradeLevel: 'الأول الابتدائي',
+          subject: 'عربي',
+          teacherName: 'أحمد علي',
+          assignedSections: ['أ'],
+          selectedModelIds: const [],
+          calculationMode: 'single',
+        ),
+      );
+    }
+    termController.setActiveTerm('t_1');
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: termController),
+          ChangeNotifierProvider.value(value: sheetController),
+        ],
+        child: ScreenUtilInit(
+          designSize: const Size(1200, 800),
+          minTextAdapt: true,
+          builder: (_, _) => const MaterialApp(
+            home: Scaffold(
+              body: Directionality(
+                textDirection: TextDirection.rtl,
+                child: SingleChildScrollView(
+                  child: TermSelectorBar(),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    // Verify swipe guide banner exists
+    expect(find.text('الفصول المنشأة (3): اسحب للتنقل بينها'), findsOneWidget);
+    expect(find.text('الفصل الحالي: الفصل 1'), findsOneWidget);
+
+    // Verify all terms are present as big cards
+    expect(find.text('الفصل 1'), findsOneWidget);
+    expect(find.text('الفصل 2'), findsOneWidget);
+    expect(find.text('الفصل 3'), findsOneWidget);
+
+    // Verify old switcher chips row is NOT present
+    expect(find.text('0 أشهر'), findsNothing);
   });
 }
